@@ -1,4 +1,6 @@
-class MyArr {
+// Custom Arrays -----------
+
+export default class MyArr {
   constructor() {
     this.length = 0;
     this.data = {};
@@ -26,17 +28,3 @@ class MyArr {
     this.length--;
   }
 }
-
-const newarr = new MyArr();
-newarr.push(1);
-newarr.push(2);
-newarr.push(3);
-newarr.push(4);
-newarr.push(5);
-newarr.push(6);
-newarr.push(7);
-newarr.push(8);
-// let get = newarr.get(0);
-let pop = newarr.pop();
-
-console.log(newarr);
