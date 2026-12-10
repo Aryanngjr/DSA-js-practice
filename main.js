@@ -80,37 +80,53 @@
 // 7. Max Profit ----------------
 // This function let's you calculate the highest profit possibilities if bought on the lowest price ever recorded and sell on further highest price ever recorded and compare the difference between them and returns the highest profit possible.
 
-function calcMaxProfit(arr) {
-  let highestNumsIndex;
-  let minimunNumsIndex;
-  let max = 0;
-  let min = arr[0];
-  let profit = 0;
+// function calcMaxProfit(arr) {
+//   let highestNumsIndex;
+//   let minimunNumsIndex;
+//   let max = 0;
+//   let min = arr[0];
+//   let profit = 0;
 
-  arr.forEach((val, idx) => {
-    if (val > max) {
-      max = val;
-      highestNumsIndex = idx;
-    }
-  });
+//   arr.forEach((val, idx) => {
+//     if (val > max) {
+//       max = val;
+//       highestNumsIndex = idx;
+//     }
+//   });
 
-  if (arr[highestNumsIndex - 1] != undefined) {
-    for (let i = highestNumsIndex - 1; i >= 0; i--) {
-      let calc;
-      if (max > arr[i]) {
-        calc = max - arr[i];
-      }
-      if (calc >= profit) profit = calc;
-      if (min >= arr[i]) {
-        min = arr[i];
-        minimunNumsIndex = i;
+//   if (arr[highestNumsIndex - 1] != undefined) {
+//     for (let i = highestNumsIndex - 1; i >= 0; i--) {
+//       let calc;
+//       if (max > arr[i]) {
+//         calc = max - arr[i];
+//       }
+//       if (calc >= profit) profit = calc;
+//       if (min >= arr[i]) {
+//         min = arr[i];
+//         minimunNumsIndex = i;
+//       }
+//     }
+//   }
+
+//   return `Highest stock price: ${max}, On day ${highestNumsIndex + 1}\nLowest price: ${min}, On day ${minimunNumsIndex+1}\nHighest profit could be: ${profit}`;
+// }
+
+// let stockPrice = [4, 20, 7, 52, 2, 6, 5, 90, 4];
+// let result = calcMaxProfit(stockPrice);
+// console.log(result);
+
+// 8. two sum -----------
+
+function findTwoSum(arr, target) {
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = 0; j < arr.length; j++) {
+      if (arr[i] + arr[j] === target) {
+        return i + " " + j;
       }
     }
   }
-
-  return `Highest stock price: ${max}, On day ${highestNumsIndex + 1}\nLowest price: ${min}, On day ${minimunNumsIndex+1}\nHighest profit could be: ${profit}`;
 }
+let nums = [2, 5, 6, 7, 4];
+let targetNum = 9;
 
-let stockPrice = [4, 20, 7, 52, 2, 6, 5, 90, 4];
-let result = calcMaxProfit(stockPrice);
-console.log(result);
+console.log(findTwoSum(nums, targetNum));
